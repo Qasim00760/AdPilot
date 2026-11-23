@@ -2,9 +2,15 @@ import { useCallback, useEffect, useMemo, useState } from 'react'
 import { useWatch } from 'react-hook-form'
 import { toast } from 'sonner'
 import { isApiError } from '@/api/errors'
-import { AdBriefSchema } from '@/types/brief'
+import { readStored, removeStored, writeStored } from '@/lib/storage'
+import {
+  completedSections,
+  VISITED_SECTIONS_STORAGE_KEY,
+  VisitedSectionsSchema,
+} from '../model/briefCompletion'
 import { setBriefNavState } from '../model/briefNavStore'
 import {
+  BRIEF_SECTION_IDS,
   BRIEF_SECTIONS,
   isBriefSectionId,
   sectionForField,
@@ -26,7 +32,7 @@ export function useAdStudioPage() {
   const [unmatchedBriefErrors, setUnmatchedBriefErrors] = useState<string[]>([])
 
   const { form } = brief
-  const { openSection } = section
+  const { openSection, sectionId } = section
   const busy = studio.operation !== null || form.formState.isSubmitting
 
   /** Opens the first section with an error and focuses its first invalid field. */
@@ -65,19 +71,24 @@ export function useAdStudioPage() {
   ]
   const invalidKey = invalidSections.join(',')
 
-  // A step is "completed" when all its fields pass the brief schema (display only).
+  // Steps the user has opened; kept with the draft so ticks survive a refresh.
+  const [visited, setVisited] = useState<readonly BriefSectionId[]>(
+    () => readStored(VISITED_SECTIONS_STORAGE_KEY, VisitedSectionsSchema) ?? [],
+  )
+  useEffect(() => {
+    setVisited((current) => (current.includes(sectionId) ? current : [...current, sectionId]))
+  }, [sectionId])
+  useEffect(() => {
+    if (visited.length === 0) removeStored(VISITED_SECTIONS_STORAGE_KEY)
+    else writeStored(VISITED_SECTIONS_STORAGE_KEY, visited)
+  }, [visited])
+
+  // Which steps show a tick (display only).
   const values = useWatch({ control: form.control })
-  const completedKey = useMemo(() => {
-    const result = AdBriefSchema.safeParse(values)
-    const failing = new Set(
-      result.success
-        ? []
-        : result.error.issues.map((issue) => sectionForField(issue.path.join('.'))),
-    )
-    return BRIEF_SECTIONS.filter((s) => !failing.has(s.id))
-      .map((s) => s.id)
-      .join(',')
-  }, [values])
+  const completedKey = useMemo(
+    () => completedSections(values, visited).join(','),
+    [values, visited],
+  )
 
   const stage = studio.state.stage
   const editable = stage === 'brief' && !busy
@@ -95,6 +106,7 @@ export function useAdStudioPage() {
 
   const loadExample = useCallback(() => {
     loadExampleBrief()
+    setVisited(BRIEF_SECTION_IDS)
     setUnmatchedBriefErrors([])
     toast.success('Example brief loaded')
   }, [loadExampleBrief])
@@ -107,6 +119,7 @@ export function useAdStudioPage() {
   const discard = useCallback(() => {
     resetStudio()
     clearBrief()
+    setVisited([])
     setUnmatchedBriefErrors([])
     setMobileView('edit')
     openSection('business')
