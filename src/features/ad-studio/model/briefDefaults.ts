@@ -1,6 +1,7 @@
 import { addDays, setHours, startOfHour } from 'date-fns'
 import { z } from 'zod'
 import { toDateTimeLocal } from '@/lib/format'
+import { readStored, removeStored } from '@/lib/storage'
 import {
   DEFAULT_AGE_MAX,
   DEFAULT_AGE_MIN,
@@ -11,21 +12,23 @@ import {
   type AdBriefInput,
 } from '@/types/brief'
 
-/** Bumped from v1 when the brief fields changed to match the backend spec. */
-export const BRIEF_DRAFT_STORAGE_KEY = 'adpilot.briefDraft.v2'
+/** Bumped from v2 when the country stopped being preselected. */
+export const BRIEF_DRAFT_STORAGE_KEY = 'adpilot.briefDraft.v3'
+
+const V2_DRAFT_STORAGE_KEY = 'adpilot.briefDraft.v2'
 
 /** Default start: tomorrow at 10:00 AM (per the backend spec). */
 function tomorrowAtTen(): string {
   return toDateTimeLocal(startOfHour(setHours(addDays(new Date(), 1), 10)))
 }
 
-/** Blank form with the spec's defaults. `goal` starts unset so the user chooses deliberately. */
+/** Blank form with the spec's defaults. `goal` and `country` start unset so the user chooses deliberately. */
 export function emptyBrief(): Partial<AdBriefInput> {
   return {
     businessName: '',
     product: '',
     tone: 'Persuasive, friendly, benefit-driven',
-    country: DEFAULT_COUNTRY,
+    country: '',
     ageMin: DEFAULT_AGE_MIN,
     ageMax: DEFAULT_AGE_MAX,
     gender: 'all',
@@ -83,3 +86,18 @@ export const BriefDraftSchema = z
     whatsappNumber: z.string(),
   })
   .partial()
+
+/** The saved draft. A v2 draft is kept except its country, which may never have been chosen. */
+export function readBriefDraft(): z.infer<typeof BriefDraftSchema> | undefined {
+  const draft = readStored(BRIEF_DRAFT_STORAGE_KEY, BriefDraftSchema)
+  if (draft) return draft
+  const old = readStored(V2_DRAFT_STORAGE_KEY, BriefDraftSchema)
+  if (!old) return undefined
+  const { country: _country, ...rest } = old
+  return rest
+}
+
+export function removeBriefDraft(): void {
+  removeStored(BRIEF_DRAFT_STORAGE_KEY)
+  removeStored(V2_DRAFT_STORAGE_KEY)
+}

@@ -2,13 +2,14 @@ import { zodResolver } from '@hookform/resolvers/zod'
 import { useCallback, useEffect, useState } from 'react'
 import { useForm, type DefaultValues, type FieldPath } from 'react-hook-form'
 import { toBriefFieldPath } from '@/api/ads'
-import { readStored, removeStored, writeStored } from '@/lib/storage'
+import { writeStored } from '@/lib/storage'
 import { AdBriefSchema, type AdBrief, type AdBriefInput } from '@/types/brief'
 import {
   BRIEF_DRAFT_STORAGE_KEY,
-  BriefDraftSchema,
   emptyBrief,
   exampleBrief,
+  readBriefDraft,
+  removeBriefDraft,
 } from '../model/briefDefaults'
 
 const AUTOSAVE_DELAY_MS = 400
@@ -40,7 +41,7 @@ export function useBriefForm() {
   const [defaultValues] = useState<DefaultValues<AdBriefInput>>(() => {
     const values = {
       ...emptyBrief(),
-      ...readStored(BRIEF_DRAFT_STORAGE_KEY, BriefDraftSchema),
+      ...readBriefDraft(),
     }
     return Object.fromEntries(
       Object.entries(values).filter(([, value]) => value !== undefined),
@@ -77,7 +78,7 @@ export function useBriefForm() {
 
   const clear = useCallback(() => {
     form.reset(emptyBrief())
-    removeStored(BRIEF_DRAFT_STORAGE_KEY)
+    removeBriefDraft()
   }, [form])
 
   /** Shows server field errors inline; returns messages that matched no form field. */
