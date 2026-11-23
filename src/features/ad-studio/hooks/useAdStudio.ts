@@ -1,5 +1,5 @@
 import { useMutation } from '@tanstack/react-query'
-import { useCallback, useEffect, useState } from 'react'
+import { useCallback, useState } from 'react'
 import { toast } from 'sonner'
 import {
   activateCampaign,
@@ -8,13 +8,10 @@ import {
   toGenerateRequest,
   toPublishDraft,
 } from '@/api/ads'
-import { readStored, removeStored, writeStored } from '@/lib/storage'
 import type { GenerateAdRequest, PublishAdDraft } from '@/types/ad-api'
 import type { AdBrief } from '@/types/brief'
 import {
   INITIAL_STUDIO_STATE,
-  STUDIO_STORAGE_KEY,
-  StudioStateSchema,
   type EditableVariation,
   type StudioState,
 } from '../model/studioState'
@@ -24,18 +21,11 @@ export type StudioOperation = 'generate' | 'publish' | 'activate'
 
 /**
  * The ad flow state machine: brief → copies → published (PAUSED) → live.
- * State after the brief is persisted so a refresh keeps generated copy and Meta IDs.
+ * Kept in memory only: a page refresh starts a new ad.
  */
 export function useAdStudio() {
-  const [state, setState] = useState<StudioState>(
-    () => readStored(STUDIO_STORAGE_KEY, StudioStateSchema) ?? INITIAL_STUDIO_STATE,
-  )
+  const [state, setState] = useState<StudioState>(INITIAL_STUDIO_STATE)
   const [publishAttempted, setPublishAttempted] = useState(false)
-
-  useEffect(() => {
-    if (state === INITIAL_STUDIO_STATE) removeStored(STUDIO_STORAGE_KEY)
-    else writeStored(STUDIO_STORAGE_KEY, state)
-  }, [state])
 
   const generate = useMutation({
     mutationFn: (input: { generateRequest: GenerateAdRequest; publishDraft: PublishAdDraft }) =>

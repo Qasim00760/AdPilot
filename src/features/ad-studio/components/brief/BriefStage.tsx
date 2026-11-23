@@ -127,7 +127,7 @@ export function BriefStage({
               Back
             </Button>
           ) : (
-            <span className="text-xs text-muted-foreground">Draft saved automatically</span>
+            <span />
           )}
           {isLast ? (
             <Button type="submit" size="lg" disabled={generating}>

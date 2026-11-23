@@ -23,11 +23,17 @@ export function useBriefSection() {
     [navigate],
   )
 
+  /** Back to the first section without adding a history entry. */
+  const resetSection = useCallback(() => {
+    void navigate({ search: {}, replace: true })
+  }, [navigate])
+
   return {
     sectionId,
     index,
     previous: BRIEF_SECTIONS[index - 1],
     next: BRIEF_SECTIONS[index + 1],
     openSection,
+    resetSection,
   }
 }

@@ -2,6 +2,8 @@ import { useCallback, useEffect, useMemo, useState } from 'react'
 import { useWatch } from 'react-hook-form'
 import { toast } from 'sonner'
 import { isApiError } from '@/api/errors'
+import { useConfirmLeave } from '@/hooks/useConfirmLeave'
+import { removeStored } from '@/lib/storage'
 import { AdBriefSchema } from '@/types/brief'
 import { setBriefNavState } from '../model/briefNavStore'
 import {
@@ -16,6 +18,16 @@ import { useBriefSection } from './useBriefSection'
 
 export type MobileView = 'edit' | 'preview'
 
+/** Written by older versions, which restored the form after a refresh. */
+const OLD_STORAGE_KEYS = [
+  'adpilot.briefDraft.v1',
+  'adpilot.briefDraft.v2',
+  'adpilot.briefDraft.v3',
+  'adpilot.briefVisited.v1',
+  'adpilot.studio.v1',
+  'adpilot.studio.v2',
+]
+
 /** Wires the brief form to the studio state machine and owns page-level actions. */
 export function useAdStudioPage() {
   const studio = useAdStudio()
@@ -26,8 +38,19 @@ export function useAdStudioPage() {
   const [unmatchedBriefErrors, setUnmatchedBriefErrors] = useState<string[]>([])
 
   const { form } = brief
-  const { openSection } = section
+  const { openSection, resetSection } = section
   const busy = studio.operation !== null || form.formState.isSubmitting
+
+  // A refresh starts a new ad: blank form, first step, nothing left over from earlier.
+  useEffect(() => {
+    OLD_STORAGE_KEYS.forEach(removeStored)
+    resetSection()
+  }, [resetSection])
+
+  // Generated copy and the link to a paused campaign can't be brought back after leaving.
+  useConfirmLeave(
+    busy || studio.state.stage === 'copies' || studio.state.stage === 'published',
+  )
 
   /** Opens the first section with an error and focuses its first invalid field. */
   const revealFirstError = useCallback(() => {
