@@ -1,0 +1,4 @@
+- [x] Migrate the AdPilot ad creation flow, theme, and brand assets into the TanStack app.
+- [x] Verify the safe mock workflow, PKR 300 minimum, responsive screens, and route metadata.
+- [ ] Verify live n8n/Meta workflows; blocker: source docs report failed CORS preflights and the external workflows are not included.
+- [ ] Import any old browser-local drafts if needed; blocker: no draft export or database records were attached.

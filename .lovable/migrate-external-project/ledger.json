@@ -1,0 +1,19 @@
+{
+  "source": "code archive: adpilot-main.zip",
+  "capabilities": [
+    { "capability": "code", "source": "AdPilot React/Vite frontend", "outcome": "Migrated the full ad-creation workflow to the existing TanStack Start app", "status": "verified", "next_action": "None." },
+    { "capability": "schema", "source": "No database schema or database provider found", "outcome": "No schema to migrate", "status": "not_present", "next_action": "None." },
+    { "capability": "records", "source": "No record export attached; source persists only browser-local drafts and Meta identifiers", "outcome": "Keep browser-local draft persistence; no portable records are included in the archive", "status": "pending", "next_action": "Any drafts saved in the old app's browser storage are outside the archive and do not transfer automatically." },
+    { "capability": "auth identities", "source": "No app login or user store; n8n webhooks are unauthenticated", "outcome": "No app identities to migrate", "status": "not_present", "next_action": "None." },
+    { "capability": "authorization", "source": "No app roles or protected routes detected", "outcome": "Keep the existing public frontend behavior", "status": "not_present", "next_action": "None." },
+    { "capability": "uploaded file bytes", "source": "Archive includes Devsil brand logo and favicon", "outcome": "Preserved and rendered the original logo and favicon", "status": "verified", "next_action": "None." },
+    { "capability": "external providers", "source": "n8n webhook workflows call Meta Marketing API; Meta Page and ad account are fixed in source docs", "outcome": "Preserve n8n webhook integration and Meta account workflow; use local mock mode for safe preview", "status": "pending", "next_action": "Verify n8n endpoint availability and CORS before enabling real requests; source docs report current OPTIONS failures." },
+    { "capability": "public endpoints", "source": "POST /generate-ad, /publish-ad, /activate-campaign on the n8n webhook host", "outcome": "Preserve the existing public endpoint contract; no new endpoints", "status": "pending", "next_action": "Verify the existing external endpoints with their owner before live use." },
+    { "capability": "callbacks", "source": "None detected", "outcome": "No callbacks to migrate", "status": "not_present", "next_action": "None." },
+    { "capability": "webhooks", "source": "Three remote n8n webhooks; no webhook source code included", "outcome": "Keep the browser contract pointed at the documented n8n provider", "status": "pending", "next_action": "External n8n workflows remain outside this archive and require provider-side verification." },
+    { "capability": "schedules", "source": "None detected", "outcome": "No schedules to migrate", "status": "not_present", "next_action": "None." },
+    { "capability": "secrets", "source": "No secret values present; Meta tokens are documented as remaining in n8n", "outcome": "Do not copy or request secrets; no browser token handling", "status": "preserved", "next_action": "None unless n8n itself requires provider-side credential maintenance." },
+    { "capability": "cutover", "source": "No production URL or deployment instructions beyond the n8n API contract", "outcome": "Preview migration only; no external provider cutover", "status": "pending", "next_action": "Confirm production deployment and CORS origins before switching real traffic." },
+    { "capability": "verification", "source": "Archive provides example brief and MSW handlers", "outcome": "Verified mock generation, paused draft creation, spend confirmation, live success state, PKR budget validation, and mobile layout", "status": "verified", "next_action": "Real provider requests remain unverified until n8n workflows and CORS are confirmed." }
+  ]
+}

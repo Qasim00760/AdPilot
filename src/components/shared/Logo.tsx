@@ -1,0 +1,11 @@
+import { APP_NAME, BRAND_LOGO_SRC } from '@/lib/config'
+import { cn } from '@/lib/cn'
+
+export function Logo({ className }: { className?: string }) {
+  return (
+    <span className={cn('flex items-center gap-2 font-semibold tracking-tight', className)}>
+      <img src={BRAND_LOGO_SRC} alt="" className="size-7 shrink-0 rounded-lg" />
+      <span>{APP_NAME}</span>
+    </span>
+  )
+}
