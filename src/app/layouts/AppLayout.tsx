@@ -16,7 +16,7 @@ export function AppLayout({ children }: { children: ReactNode }) {
         <main
           id={MAIN_CONTENT_ID}
           tabIndex={-1}
-          className="mx-auto w-full max-w-6xl flex-1 px-4 pt-6 outline-none sm:px-6 lg:px-8 lg:pt-8"
+          className="flex w-full flex-1 flex-col outline-none"
         >
           <Suspense fallback={<PageSkeleton />}>
             {children}

@@ -19,7 +19,7 @@ export function MobileViewToggle({
     <div
       role="group"
       aria-label="Show editor or preview"
-      className="mx-auto grid w-full max-w-2xl grid-cols-2 rounded-lg border bg-muted p-1 xl:hidden"
+      className="mx-auto grid w-full max-w-2xl grid-cols-2 rounded-lg bg-muted p-1 xl:hidden"
     >
       {OPTIONS.map(({ value: option, label, icon: Icon }) => (
         <button
@@ -32,7 +32,7 @@ export function MobileViewToggle({
           className={cn(
             'flex items-center justify-center gap-2 rounded-md py-1.5 text-sm font-medium transition-colors duration-150 focus-visible:ring-[3px] focus-visible:ring-ring/40 focus-visible:outline-none',
             value === option
-              ? 'bg-background text-foreground shadow-sm'
+              ? 'bg-card text-foreground shadow-card'
               : 'text-muted-foreground hover:text-foreground',
           )}
         >

@@ -1,5 +1,4 @@
 import type { ReactNode } from 'react'
-import { Card } from '@/components/ui/card'
 
 interface FormSectionProps {
   title: string
@@ -7,17 +6,15 @@ interface FormSectionProps {
   children: ReactNode
 }
 
-/** A brief step: large heading + muted subtitle, then its fields in one card. */
+/** A brief step: heading + muted subtitle, then its fields directly on the page. */
 export function FormSection({ title, description, children }: FormSectionProps) {
   return (
-    <section className="space-y-6">
-      <header className="space-y-1.5 pe-12">
-        <h2 className="text-2xl font-semibold tracking-tight">{title}</h2>
+    <section className="space-y-8">
+      <header className="space-y-1 pe-12">
+        <h2 className="text-xl font-semibold tracking-tight">{title}</h2>
         <p className="text-sm text-muted-foreground">{description}</p>
       </header>
-      <Card className="gap-0 p-6 sm:p-7">
-        <div className="space-y-6">{children}</div>
-      </Card>
+      <div className="space-y-7">{children}</div>
     </section>
   )
 }

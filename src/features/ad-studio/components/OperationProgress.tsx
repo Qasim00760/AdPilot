@@ -24,14 +24,14 @@ export function OperationProgress({ operation }: { operation: StudioOperation })
   const index = Math.min(Math.floor(elapsedMs / PROGRESS_STEP_MS), steps.length - 1)
 
   return (
-    <div className="space-y-3 rounded-lg border bg-muted/50 p-4">
+    <div className="space-y-3 rounded-lg bg-muted p-4">
       <div className="flex items-start gap-3">
         <LoaderCircleIcon
-          className="mt-0.5 size-5 shrink-0 animate-spin text-primary"
+          className="mt-0.5 size-4 shrink-0 animate-spin text-primary"
           aria-hidden="true"
         />
         <div className="min-w-0 flex-1 space-y-1">
-          <p className="text-sm font-semibold">{title}</p>
+          <p className="text-sm font-medium">{title}</p>
           <p role="status" className="text-sm text-muted-foreground">
             {steps[index]}
           </p>

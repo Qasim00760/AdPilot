@@ -27,7 +27,7 @@ export function FacebookAdPreview({ content }: { content: AdPreviewContent }) {
         ) : (
           <span
             aria-hidden="true"
-            className="flex size-10 shrink-0 items-center justify-center rounded-full bg-gradient-to-br from-zinc-700 to-zinc-900 text-sm font-semibold text-white dark:from-zinc-500 dark:to-zinc-700"
+            className="flex size-10 shrink-0 items-center justify-center rounded-full bg-foreground text-sm font-semibold text-background"
           >
             {initials(content.pageName, 'Ad')}
           </span>

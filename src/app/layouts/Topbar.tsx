@@ -9,20 +9,20 @@ export function Topbar() {
   const pathname = useRouterState({ select: (state) => state.location.pathname })
 
   return (
-    <header className="sticky top-0 z-40 border-b bg-card/85 backdrop-blur-md supports-[backdrop-filter]:bg-card/70">
+    <header className="sticky top-0 z-40 border-b bg-background">
       <div className="flex h-14 items-center gap-3 px-4 sm:px-6">
         <MobileNav />
-        <h1 className="shrink-0 text-[0.9375rem] font-semibold tracking-tight">
+        <h1 className="shrink-0 text-sm font-semibold">
           {pageTitle(pathname)}
         </h1>
-        <span aria-hidden="true" className="hidden h-5 w-px bg-border md:block" />
+        <span aria-hidden="true" className="hidden h-4 w-px bg-border md:block" />
         <TopbarStepper className="hidden min-w-0 md:block" />
         <div className="ml-auto flex shrink-0 items-center gap-1.5">
           <ConnectionBadge />
           <ThemeToggle />
         </div>
       </div>
-      <TopbarStepper compact className="border-t px-3 py-1.5 md:hidden" />
+      <TopbarStepper compact className="px-3 pb-2.5 md:hidden" />
     </header>
   )
 }

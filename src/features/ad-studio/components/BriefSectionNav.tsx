@@ -17,7 +17,7 @@ export function BriefSectionNav({ onNavigate }: BriefSectionNavProps) {
     <div className="space-y-1.5">
       <p
         id="brief-steps-heading"
-        className="px-2.5 text-[0.6875rem] font-semibold tracking-wider text-muted-foreground uppercase"
+        className="px-2.5 text-xs font-medium text-muted-foreground"
       >
         Brief steps
       </p>
@@ -29,14 +29,13 @@ export function BriefSectionNav({ onNavigate }: BriefSectionNavProps) {
               <StepMarker
                 status={step.status}
                 number={step.number}
-                className="size-5 text-[0.625rem]"
               />
               <span className="truncate">{step.label}</span>
               <span className="sr-only">, {STEP_STATUS_TEXT[step.status]}</span>
             </>
           )
           const itemClasses =
-            'flex items-center gap-2.5 rounded-lg px-2.5 py-1.5 text-[0.8125rem] font-medium transition-colors duration-150'
+            'flex items-center gap-2.5 rounded-md px-2.5 py-1.5 text-[0.8125rem] transition-colors duration-150'
 
           return (
             <li key={step.id}>
@@ -50,8 +49,8 @@ export function BriefSectionNav({ onNavigate }: BriefSectionNavProps) {
                     itemClasses,
                     'outline-none focus-visible:ring-[3px] focus-visible:ring-ring/40',
                     active
-                      ? 'bg-sidebar-accent text-sidebar-accent-foreground'
-                      : 'text-foreground/75 hover:bg-muted hover:text-foreground',
+                      ? 'bg-sidebar-accent font-medium text-sidebar-accent-foreground'
+                      : 'text-muted-foreground hover:bg-sidebar-accent hover:text-foreground',
                     step.status === 'error' && !active && 'text-destructive',
                   )}
                 >

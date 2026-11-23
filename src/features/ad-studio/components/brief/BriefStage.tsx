@@ -78,11 +78,11 @@ export function BriefStage({
       }}
       noValidate
       aria-label="Ad brief"
-      className="relative"
+      className="relative max-md:flex max-md:min-h-[calc(100dvh-11.25rem)] max-md:flex-col"
     >
       <div className="absolute end-0 top-0">{actions}</div>
 
-      <div ref={sectionRef} tabIndex={-1} className="rounded-xl outline-none">
+      <div ref={sectionRef} tabIndex={-1} className="rounded-xl outline-none max-md:pb-8">
         <fieldset disabled={generating} className="min-w-0">
           <legend className="sr-only">{BRIEF_SECTIONS[index]?.label}</legend>
           <Fields />
@@ -110,12 +110,13 @@ export function BriefStage({
         </div>
       ) : null}
 
-      <div className="sticky bottom-0 z-20 -mx-4 mt-6 border-t bg-background/85 px-4 py-4 backdrop-blur-md sm:mx-0 sm:px-0">
+      <div className="sticky bottom-0 z-20 -mx-4 mt-10 border-t bg-background max-md:mt-auto px-4 py-4 sm:mx-0 sm:px-0">
         <div className="flex items-center justify-between gap-3">
           {previous ? (
             <Button
               type="button"
               variant="ghost"
+              className="-ms-3"
               disabled={generating}
               onClick={(event) => {
                 event.preventDefault()

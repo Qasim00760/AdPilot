@@ -25,9 +25,9 @@ export function AdPreviewPanel({ content, state, onSelectVariation }: AdPreviewP
   const showVariations = state.stage !== 'brief' && state.variations.length > 1
 
   return (
-    <section aria-labelledby="preview-heading" className="space-y-4">
+    <section aria-labelledby="preview-heading" className="mx-auto max-w-[23rem] space-y-4">
       <div className="flex items-center justify-between gap-3">
-        <h2 id="preview-heading" className="text-sm font-semibold">
+        <h2 id="preview-heading" className="text-sm font-medium">
           Preview
         </h2>
         <SegmentedControl
@@ -62,7 +62,7 @@ export function AdPreviewPanel({ content, state, onSelectVariation }: AdPreviewP
         <InstagramAdPreview content={content} />
       )}
 
-      <p className="text-xs leading-relaxed text-muted-foreground">
+      <p className="text-center text-xs leading-relaxed text-muted-foreground">
         {state.stage === 'brief'
           ? 'Updates as you type. The final copy is written by AI after you generate.'
           : 'Approximate rendering. Meta may display your ad slightly differently by placement.'}
@@ -89,7 +89,7 @@ function SegmentedControl<T extends string>({
   onChange: (value: T) => void
 }) {
   return (
-    <div role="group" aria-label={label} className="inline-flex rounded-lg border bg-muted p-0.5">
+    <div role="group" aria-label={label} className="inline-flex rounded-lg bg-muted p-0.5 xl:bg-border/60">
       {options.map((option) => {
         const selected = option.value === value
         return (

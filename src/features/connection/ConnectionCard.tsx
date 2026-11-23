@@ -19,7 +19,7 @@ export function ConnectionCard() {
       <button
         type="button"
         aria-label={`Connected Facebook Page: ${metaConnection.pageName}. Show details`}
-        className="flex w-full items-center gap-2.5 rounded-lg border bg-card p-2 text-left shadow-card transition-colors duration-150 outline-none hover:bg-muted focus-visible:ring-[3px] focus-visible:ring-ring/40"
+        className="flex w-full items-center gap-2.5 rounded-lg p-2 text-left transition-colors duration-150 outline-none hover:bg-sidebar-accent focus-visible:ring-[3px] focus-visible:ring-ring/40"
       >
         <PageAvatar
           name={metaConnection.pageName}

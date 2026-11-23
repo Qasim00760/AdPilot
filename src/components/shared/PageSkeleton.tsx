@@ -1,19 +1,22 @@
 import { Skeleton } from '@/components/ui/skeleton'
 
-/** Generic page placeholder while a lazy route or initial data loads. */
+/** Page placeholder while a lazy route or initial data loads. */
 export function PageSkeleton() {
   return (
-    <div role="status" aria-label="Loading" className="space-y-6">
+    <div
+      role="status"
+      aria-label="Loading"
+      className="mx-auto w-full max-w-[42rem] space-y-8 px-4 pt-10 sm:px-6 xl:px-10"
+    >
       <div className="space-y-2">
-        <Skeleton className="h-8 w-56" />
-        <Skeleton className="h-4 w-80 max-w-full" />
+        <Skeleton className="h-7 w-40" />
+        <Skeleton className="h-4 w-72 max-w-full" />
       </div>
-      <div className="grid gap-4 md:grid-cols-3">
+      <div className="space-y-7">
+        <Skeleton className="h-10" />
         <Skeleton className="h-28" />
-        <Skeleton className="h-28" />
-        <Skeleton className="h-28" />
+        <Skeleton className="h-10" />
       </div>
-      <Skeleton className="h-64" />
     </div>
   )
 }

@@ -23,7 +23,7 @@ export function PageAvatar({ name, src, className }: PageAvatarProps) {
     <span
       aria-hidden="true"
       className={cn(
-        'flex size-8 shrink-0 items-center justify-center rounded-full bg-gradient-to-br from-zinc-700 to-zinc-900 text-xs font-semibold text-white dark:from-zinc-500 dark:to-zinc-700',
+        'flex size-8 shrink-0 items-center justify-center rounded-full bg-foreground text-xs font-semibold text-background',
         className,
       )}
     >

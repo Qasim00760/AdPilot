@@ -40,9 +40,9 @@ export function StudioActionsMenu({
       <DropdownMenu>
         <DropdownMenuTrigger asChild>
           <Button
-            variant="outline"
+            variant="ghost"
             size="icon"
-            className="size-9"
+            className="-me-2 size-9 text-muted-foreground"
             disabled={disabled}
             aria-label="More actions"
           >

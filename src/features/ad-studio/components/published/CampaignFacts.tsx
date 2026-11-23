@@ -27,10 +27,10 @@ export function CampaignFacts({
   ]
 
   return (
-    <dl className="grid gap-x-6 gap-y-3 sm:grid-cols-2">
+    <dl className="grid gap-x-6 gap-y-4 sm:grid-cols-2">
       {facts.map(({ label, value }) => (
         <div key={label} className="space-y-0.5">
-          <dt className="text-xs text-muted-foreground">{label}</dt>
+          <dt className="text-[0.8125rem] text-muted-foreground">{label}</dt>
           <dd className="text-sm font-medium">{value}</dd>
         </div>
       ))}

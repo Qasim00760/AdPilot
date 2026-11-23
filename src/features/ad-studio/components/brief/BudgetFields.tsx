@@ -70,7 +70,7 @@ function SpendEstimate() {
   if (!raw || !Number.isFinite(daily) || daily < MIN_DAILY_BUDGET_PKR) return null
 
   return (
-    <p className="rounded-md bg-muted px-3 py-2 text-sm" aria-live="polite">
+    <p className="rounded-lg bg-muted px-4 py-3 text-sm leading-relaxed" aria-live="polite">
       Estimated spend: <strong>{formatPkr(daily * 7)}</strong> per week ·{' '}
       <strong>{formatPkr(daily * 30)}</strong> per 30 days. The campaign runs until you pause it.
     </p>

@@ -1,4 +1,4 @@
-import { ExternalLinkIcon, PartyPopperIcon, PlusIcon } from 'lucide-react'
+import { CheckIcon, ExternalLinkIcon, PlusIcon } from 'lucide-react'
 import { Button } from '@/components/ui/button'
 import { Card, CardContent, CardFooter, CardHeader } from '@/components/ui/card'
 import { formatDateTime } from '@/lib/format'
@@ -18,10 +18,10 @@ export function LiveStage({ studio, onStartOver, focusHeading }: LiveStageProps)
   if (!metaRecord || !publishDraft) return null
 
   return (
-    <Card>
-      <CardHeader className="justify-items-center text-center">
-        <span className="mb-2 flex size-14 items-center justify-center rounded-full bg-success-soft text-success-soft-foreground">
-          <PartyPopperIcon className="size-7" aria-hidden="true" />
+    <Card className="border-0 bg-transparent">
+      <CardHeader className="px-0 pt-2">
+        <span className="mb-3 flex size-10 items-center justify-center rounded-full bg-success-soft text-success-soft-foreground">
+          <CheckIcon className="size-5" aria-hidden="true" />
         </span>
         <StageHeading focusOnMount={focusHeading}>Your campaign is live</StageHeading>
         <p className="max-w-md text-sm text-muted-foreground">
@@ -30,12 +30,12 @@ export function LiveStage({ studio, onStartOver, focusHeading }: LiveStageProps)
         </p>
       </CardHeader>
 
-      <CardContent className="space-y-6">
+      <CardContent className="px-0 space-y-6">
         <CampaignFacts draft={publishDraft} variationCount={variations.length} />
         <MetaIdList record={metaRecord} />
       </CardContent>
 
-      <CardFooter className="flex-col gap-2 sm:flex-row sm:justify-center">
+      <CardFooter className="border-t bg-background px-0 py-4 sm:sticky sm:bottom-0 sm:z-20 flex-col gap-2 sm:flex-row-reverse sm:justify-start">
         <Button asChild className="w-full sm:w-auto">
           <a href={metaRecord.adsManagerUrl} target="_blank" rel="noreferrer">
             <ExternalLinkIcon aria-hidden="true" />

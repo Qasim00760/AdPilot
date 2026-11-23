@@ -45,7 +45,7 @@ export function StagePanel({ page }: { page: Page }) {
   }
 
   return (
-    <div className="space-y-6 pb-10">
+    <div className="space-y-5 pb-4">
       <div className="flex items-center gap-4">
         <div className="min-w-0 flex-1">
           <StudioStepper stage={stage} />

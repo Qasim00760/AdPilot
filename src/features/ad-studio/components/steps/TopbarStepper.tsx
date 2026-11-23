@@ -21,7 +21,7 @@ export function TopbarStepper({
 
   return (
     <nav aria-label="Brief progress" className={className}>
-      <ol className={cn('flex items-center gap-1.5', compact && 'justify-between')}>
+      <ol className={cn('flex items-center gap-1', compact && 'justify-between')}>
         {steps.map((step, index) => {
           const active = step.status === 'active'
           const content = (
@@ -29,8 +29,8 @@ export function TopbarStepper({
               <StepMarker status={step.status} number={step.number} />
               <span
                 className={cn(
-                  'truncate text-[0.8125rem] font-medium',
-                  active ? 'text-foreground' : 'hidden text-muted-foreground min-[1400px]:inline',
+                  'truncate text-[0.8125rem]',
+                  active ? 'font-medium text-foreground md:max-lg:sr-only' : 'hidden text-muted-foreground min-[1400px]:inline',
                   step.status === 'error' && 'text-destructive',
                 )}
               >
@@ -40,26 +40,25 @@ export function TopbarStepper({
             </>
           )
           return (
-            <li key={step.id} className="flex min-w-0 items-center gap-1.5">
+            <li key={step.id} className="flex min-w-0 items-center gap-1">
               {editable ? (
                 <Link
                   to="/"
                   search={{ section: step.id }}
                   aria-current={active ? 'step' : undefined}
-                  className="flex min-w-0 items-center gap-2 rounded-full py-1 ps-1 pe-2 transition-colors duration-150 outline-none hover:bg-muted focus-visible:ring-[3px] focus-visible:ring-ring/40"
+                  className="flex min-w-0 items-center gap-1.5 rounded-md px-1.5 py-1 transition-colors duration-150 outline-none hover:bg-muted focus-visible:ring-[3px] focus-visible:ring-ring/40"
                 >
                   {content}
                 </Link>
               ) : (
-                <span className="flex min-w-0 items-center gap-2 py-1 ps-1 pe-2">{content}</span>
+                <span className="flex min-w-0 items-center gap-1.5 px-1.5 py-1">{content}</span>
               )}
               {index < steps.length - 1 ? (
                 <span
                   aria-hidden="true"
                   className={cn(
-                    'h-px w-4 shrink-0 transition-colors duration-150 lg:w-6',
+                    'h-px w-2.5 shrink-0 bg-border lg:w-3',
                     compact && 'hidden',
-                    step.status === 'completed' ? 'bg-foreground/60' : 'bg-border',
                   )}
                 />
               ) : null}

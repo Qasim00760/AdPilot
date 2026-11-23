@@ -25,8 +25,8 @@ export function PublishedStage({ studio, focusHeading }: PublishedStageProps) {
   if (!metaRecord || !publishDraft) return null
 
   return (
-    <Card>
-      <CardHeader>
+    <Card className="border-0 bg-transparent">
+      <CardHeader className="px-0 pt-2">
         <div className="flex flex-wrap items-center gap-2">
           <StageHeading focusOnMount={focusHeading}>Saved as a paused draft</StageHeading>
           <Badge variant="warning">
@@ -40,7 +40,7 @@ export function PublishedStage({ studio, focusHeading }: PublishedStageProps) {
         </CardDescription>
       </CardHeader>
 
-      <CardContent className="space-y-6">
+      <CardContent className="px-0 space-y-6">
         <Alert variant="warning">
           <CirclePauseIcon aria-hidden="true" />
           <AlertTitle>Not running yet</AlertTitle>
@@ -50,14 +50,14 @@ export function PublishedStage({ studio, focusHeading }: PublishedStageProps) {
         </Alert>
 
         <section aria-labelledby="facts-heading" className="space-y-3">
-          <h3 id="facts-heading" className="text-sm font-semibold">
+          <h3 id="facts-heading" className="text-sm font-medium">
             Campaign details
           </h3>
           <CampaignFacts draft={publishDraft} variationCount={state.variations.length} />
         </section>
 
         <section aria-labelledby="ids-heading" className="space-y-3">
-          <h3 id="ids-heading" className="text-sm font-semibold">
+          <h3 id="ids-heading" className="text-sm font-medium">
             Meta IDs
           </h3>
           <MetaIdList record={metaRecord} />
@@ -76,7 +76,7 @@ export function PublishedStage({ studio, focusHeading }: PublishedStageProps) {
       </CardContent>
 
       {operation ? null : (
-        <CardFooter className="flex-col-reverse gap-2 sm:flex-row sm:justify-between">
+        <CardFooter className="border-t bg-background px-0 py-4 sm:sticky sm:bottom-0 sm:z-20 flex-col-reverse gap-2 sm:flex-row sm:justify-between">
           <Button variant="outline" asChild className="w-full sm:w-auto">
             <a href={metaRecord.adsManagerUrl} target="_blank" rel="noreferrer">
               <ExternalLinkIcon aria-hidden="true" />
@@ -104,7 +104,7 @@ export function PublishedStage({ studio, focusHeading }: PublishedStageProps) {
         confirmLabel={`Go live at ${formatPkr(publishDraft.dailyBudget)}/day`}
         onConfirm={studio.approve}
       >
-        <dl className="grid grid-cols-[auto_1fr] gap-x-4 gap-y-2 rounded-lg border bg-muted/50 p-4 text-sm">
+        <dl className="grid grid-cols-[auto_1fr] gap-x-4 gap-y-2 rounded-lg bg-muted p-4 text-sm">
           <dt className="text-muted-foreground">Daily budget</dt>
           <dd className="font-semibold">{formatPkr(publishDraft.dailyBudget)} per day</dd>
           <dt className="text-muted-foreground">Start date</dt>

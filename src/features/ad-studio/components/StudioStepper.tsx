@@ -23,18 +23,18 @@ export function StudioStepper({ stage }: { stage: Stage }) {
               <div className="flex items-center gap-2" aria-current={current ? 'step' : undefined}>
                 <span
                   className={cn(
-                    'flex size-7 shrink-0 items-center justify-center rounded-full border text-xs font-semibold',
-                    done && 'border-foreground bg-foreground text-background',
+                    'flex size-5 shrink-0 items-center justify-center rounded-full border text-[0.625rem] font-semibold tabular-nums',
+                    done && 'border-transparent bg-accent text-accent-foreground',
                     current && !done && 'border-primary bg-primary text-primary-foreground',
                     !done && !current && 'text-muted-foreground',
                   )}
                 >
-                  {done ? <CheckIcon className="size-4" aria-hidden="true" /> : index + 1}
+                  {done ? <CheckIcon className="size-3" strokeWidth={2.75} aria-hidden="true" /> : index + 1}
                 </span>
                 <span
                   className={cn(
-                    'text-sm font-medium',
-                    current ? 'text-foreground' : 'hidden text-muted-foreground sm:inline',
+                    'text-[0.8125rem] whitespace-nowrap',
+                    current ? 'font-medium text-foreground' : 'hidden text-muted-foreground sm:inline',
                   )}
                 >
                   {STAGE_LABELS[step]}
@@ -48,7 +48,7 @@ export function StudioStepper({ stage }: { stage: Stage }) {
                   aria-hidden="true"
                   className={cn(
                     'h-px flex-1',
-                    index < currentIndex ? 'bg-foreground/60' : 'bg-border',
+                    index < currentIndex ? 'bg-primary/40' : 'bg-border',
                   )}
                 />
               ) : null}

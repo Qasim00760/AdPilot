@@ -16,10 +16,10 @@ export function Sidebar() {
           <Logo />
         </Link>
       </div>
-      <nav aria-label="Main" className="flex-1 overflow-y-auto px-2.5 py-3">
+      <nav aria-label="Main" className="flex-1 overflow-y-auto px-3 py-2">
         <NavLinks />
       </nav>
-      <div className="border-t border-sidebar-border p-2.5">
+      <div className="p-3">
         <ConnectionCard />
       </div>
     </aside>

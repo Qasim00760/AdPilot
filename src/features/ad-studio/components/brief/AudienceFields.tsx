@@ -40,12 +40,12 @@ export function AudienceFields() {
                 aria-labelledby={genderLabelId}
                 value={field.value}
                 onValueChange={field.onChange}
-                className="flex flex-wrap gap-x-5 gap-y-2 pt-1"
+                className="flex flex-wrap gap-2"
               >
                 {GENDER_OPTIONS.map((option) => (
                   <label
                     key={option.value}
-                    className="flex cursor-pointer items-center gap-2 text-sm"
+                    className="flex h-10 cursor-pointer items-center gap-2 rounded-md border px-3.5 text-sm transition-colors duration-150 hover:border-input has-[:focus-visible]:ring-[3px] has-[:focus-visible]:ring-ring/30 has-[[data-state=checked]]:border-primary has-[[data-state=checked]]:bg-accent/50"
                   >
                     <RadioGroupItem value={option.value} />
                     {option.label}

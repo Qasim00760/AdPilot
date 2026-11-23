@@ -90,11 +90,11 @@ export function PreviewMedia({
     return (
       <div
         className={cn(
-          'flex w-full flex-col items-center justify-center gap-3 bg-gradient-to-br from-zinc-100 via-zinc-50 to-zinc-200 text-muted-foreground dark:from-zinc-800 dark:via-zinc-900 dark:to-zinc-800',
+          'flex w-full flex-col items-center justify-center gap-3 bg-muted text-muted-foreground',
           aspectClass,
         )}
       >
-        <span className="flex size-12 items-center justify-center rounded-full bg-card shadow-card ring-1 ring-border">
+        <span className="flex size-10 items-center justify-center rounded-full bg-card">
           <Icon className="size-5" aria-hidden="true" />
         </span>
         <p className="px-8 text-center text-[0.8125rem] font-medium">

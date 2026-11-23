@@ -32,8 +32,8 @@ export function CopiesStage({ studio, onEditBrief, focusHeading }: CopiesStagePr
   const busy = operation !== null
 
   return (
-    <Card>
-      <CardHeader>
+    <Card className="border-0 bg-transparent">
+      <CardHeader className="px-0 pt-2">
         <StageHeading focusOnMount={focusHeading}>Ad copy variations</StageHeading>
         <CardDescription>
           Edit any text, then save. The preview shows the selected variation. Call to action:{' '}
@@ -41,14 +41,14 @@ export function CopiesStage({ studio, onEditBrief, focusHeading }: CopiesStagePr
         </CardDescription>
       </CardHeader>
 
-      <CardContent className="space-y-5">
+      <CardContent className="px-0 space-y-6">
         <Tabs
           value={String(state.activeVariation)}
           onValueChange={(value) => {
             studio.selectVariation(Number(value))
           }}
         >
-          <TabsList className="w-full sm:w-fit">
+          <TabsList>
             {state.variations.map((variation, index) => {
               const invalid = publishAttempted && hasErrors(validateVariation(variation))
               return (
@@ -62,7 +62,7 @@ export function CopiesStage({ studio, onEditBrief, focusHeading }: CopiesStagePr
             })}
           </TabsList>
           {state.variations.map((variation, index) => (
-            <TabsContent key={VARIATION_LETTERS[index]} value={String(index)} className="pt-4">
+            <TabsContent key={VARIATION_LETTERS[index]} value={String(index)} className="pt-3">
               <VariationFields
                 variation={variation}
                 onChange={(patch) => {
@@ -103,10 +103,11 @@ export function CopiesStage({ studio, onEditBrief, focusHeading }: CopiesStagePr
       </CardContent>
 
       {!busy ? (
-        <CardFooter className="flex-col-reverse gap-2 sm:flex-row sm:justify-between">
+        <CardFooter className="border-t bg-background px-0 py-4 sm:sticky sm:bottom-0 sm:z-20 flex-col-reverse gap-2 sm:flex-row sm:justify-between">
           <div className="flex w-full flex-col gap-2 sm:w-auto sm:flex-row">
             <Button
               variant="ghost"
+              className="sm:-ms-3"
               onClick={() => {
                 setConfirm('editBrief')
               }}

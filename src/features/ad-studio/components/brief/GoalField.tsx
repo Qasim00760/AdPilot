@@ -46,15 +46,15 @@ export function GoalField() {
                   return (
                     <label
                       key={goal}
-                      className="flex cursor-pointer items-start gap-3 rounded-lg border p-4 transition-colors duration-150 hover:bg-muted has-[:focus-visible]:ring-[3px] has-[:focus-visible]:ring-ring/50 has-[[data-state=checked]]:border-primary has-[[data-state=checked]]:bg-accent"
+                      className="flex cursor-pointer items-start gap-3 rounded-lg border p-4 transition-colors duration-150 hover:border-input has-[:focus-visible]:ring-[3px] has-[:focus-visible]:ring-ring/30 has-[[data-state=checked]]:border-primary has-[[data-state=checked]]:bg-accent/50"
                     >
-                      <RadioGroupItem value={goal} className="mt-0.5" />
-                      <span className="space-y-1">
+                      <RadioGroupItem value={goal} className="order-last mt-0.5" />
+                      <span className="min-w-0 flex-1 space-y-1">
                         <span className="flex items-center gap-2 text-sm font-medium">
-                          <Icon className="size-4 text-primary" aria-hidden="true" />
+                          <Icon className="size-4 text-muted-foreground" aria-hidden="true" />
                           {GOAL_LABELS[goal]}
                         </span>
-                        <span className="block text-sm text-muted-foreground">{description}</span>
+                        <span className="block text-[0.8125rem] leading-snug text-muted-foreground">{description}</span>
                       </span>
                     </label>
                   )
