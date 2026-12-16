@@ -17,6 +17,6 @@ export const endpoints = {
   ads: {
     generate: { method: 'POST', path: '/generate-ad' },
     publish: { method: 'POST', path: '/publish-ad' },
-    activate: { method: 'POST', path: '/activate-campaign' },
+    activate: { method: 'POST', path: '/activate-campaignb' },
   },
 } as const satisfies Record<string, Record<string, Endpoint>>

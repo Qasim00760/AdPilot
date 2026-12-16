@@ -108,7 +108,7 @@ export const PublishAdResponseSchema = z.object({
 })
 export type PublishAdResponse = z.infer<typeof PublishAdResponseSchema>
 
-// ---------- POST /activate-campaign ----------
+// ---------- POST /activate-campaignb ----------
 
 export const ActivateCampaignRequestSchema = z.object({
   campaignId: z.string().min(1),
