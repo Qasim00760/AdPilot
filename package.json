@@ -1,5 +1,7 @@
 {
-  "name": "tanstack_start_ts",
+  "name": "adpilot-facebook-ad-automation",
+  "version": "1.0.0",
+  "description": "Frontend for AdPilot: build Facebook and Instagram ad campaigns from a short brief, review AI written copies and publish through an n8n backend.",
   "private": true,
   "sideEffects": false,
   "type": "module",
