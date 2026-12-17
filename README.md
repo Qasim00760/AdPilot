@@ -21,8 +21,8 @@ https://adpilot-copy-compass.lovable.app/
 ## Getting Started
 
 ```sh
-git clone https://github.com/Qasim00760/codebase-reimagined.git
-cd codebase-reimagined
+git clone https://github.com/Qasim00760/AdPilot.git
+cd AdPilot
 npm install
 cp .env.example .env
 npm run dev
